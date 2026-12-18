@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Evariste | Mathematics Notes</title>
+    <title>William (Evariste) | Mathematics &amp; Machine Learning</title>
+    <meta name="description" content="William (Evariste) — mathematics notes, expository writing, and machine learning projects: Textor Minor, Variatio, and Weekly Mathematics and AI." />
 
     <style>
         :root {
@@ -13,6 +14,8 @@
             --border: #d0d0d0;
             --link: #1f4ea3;
             --card: #ffffff;
+            --tag-bg: #eef2f9;
+            --tag-text: #2c4a7a;
         }
 
         * {
@@ -40,8 +43,18 @@
 
         h1 {
             font-size: 2.8rem;
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.2rem;
             font-weight: normal;
+        }
+
+        .alias {
+            color: var(--muted);
+            font-size: 1.05rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .alias a {
+            color: var(--muted);
         }
 
         .subtitle {
@@ -77,6 +90,13 @@
             font-weight: normal;
         }
 
+        h3 {
+            font-size: 1.1rem;
+            font-weight: normal;
+            color: var(--muted);
+            margin: 28px 0 10px;
+        }
+
         .card {
             background: var(--card);
             border: 1px solid var(--border);
@@ -99,12 +119,69 @@
             text-decoration: underline;
         }
 
+        .project-gloss {
+            color: var(--muted);
+            font-style: italic;
+            font-size: 0.95rem;
+            margin-left: 6px;
+        }
+
         .project-description {
             color: var(--muted);
         }
 
+        .project-card .project-description {
+            color: var(--text);
+            margin: 6px 0 10px;
+        }
+
+        .project-status {
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin: 0 0 12px;
+        }
+
+        .project-status strong {
+            color: var(--text);
+            font-weight: normal;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .tag {
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            font-size: 0.78rem;
+            padding: 2px 10px;
+            border-radius: 999px;
+        }
+
+        .project-links {
+            font-size: 0.95rem;
+        }
+
+        .project-links a {
+            color: var(--link);
+            text-decoration: none;
+            margin-right: 16px;
+        }
+
+        .project-links a:hover {
+            text-decoration: underline;
+        }
+
         ul {
             padding-left: 22px;
+        }
+
+        a {
+            color: var(--link);
         }
 
         footer {
@@ -130,6 +207,11 @@
             .container {
                 padding: 32px 18px 60px;
             }
+
+            .project-gloss {
+                display: block;
+                margin-left: 0;
+            }
         }
     </style>
 </head>
@@ -138,16 +220,21 @@
     <div class="container">
 
         <header>
-            <h1>Evariste</h1>
+            <h1>William</h1>
+
+            <div class="alias">
+                also known as Evariste ·
+                <a href="https://github.com/Evaristesgun">@Evaristesgun</a> on GitHub
+            </div>
 
             <div class="subtitle">
-                Mathematics Notes, Expositions, and Independent Study.
+                Mathematics notes, machine learning projects, and independent study.
             </div>
 
             <nav>
+                <a href="#projects">Projects</a>
                 <a href="#notes">Notes</a>
                 <a href="#additional-documents">Additional Documents</a>
-                <a href="#projects">Projects</a>
                 <a href="#reading">Reading</a>
                 <a href="./mathematics/">Mathematics Library</a>
                 <a href="#links">Links</a>
@@ -158,17 +245,155 @@
             <h2>About</h2>
 
             <p>
-                This website collects my mathematical notes, expository writing,
-                and ongoing independent study projects. Current interests include
-                linear algebra, mathematical analysis, abstract algebra,
-                analytic number theory, representation-oriented mathematics,
-                and the historical development of classical mathematical ideas.
+                I'm William, writing here as Evariste. This website collects my
+                mathematical notes, expository writing, and ongoing independent
+                study projects. Current interests include linear algebra,
+                mathematical analysis, abstract algebra, analytic number theory,
+                representation-oriented mathematics, and the historical
+                development of classical mathematical ideas.
+            </p>
+
+            <p>
+                More recently I have been studying machine learning: building a
+                small language model from scratch, and asking whether models
+                and search can help choose which variants of a hard
+                mathematical problem are worth studying.
             </p>
 
             <p>
                 Most documents are written in LaTeX and automatically compiled
                 through GitHub Actions and deployed via GitHub Pages.
             </p>
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+
+            <div class="card project-card">
+                <div class="project-title">
+                    <a href="https://github.com/Evaristesgun/Textor_Minor">Textor Minor</a>
+                    <span class="project-gloss">Latin for “the little weaver”</span>
+                </div>
+
+                <p class="project-description">
+                    A small decoder-only GPT written from scratch. The aim is to
+                    understand every part of a modern language model by
+                    implementing it by hand (tokenization, causal
+                    self-attention, the transformer block, the training loop),
+                    training it on modest hardware, and documenting what I
+                    learn along the way.
+                </p>
+
+                <p class="project-status">
+                    <strong>Status:</strong> NumPy next-token baseline and a tanh
+                    hidden layer with analytic gradients, both verified against
+                    finite differences; PyTorch port matching the NumPy logits,
+                    loss and gradients. Next: embeddings, causal self-attention
+                    and a full decoder block.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">NumPy</span>
+                    <span class="tag">PyTorch</span>
+                    <span class="tag">Transformers</span>
+                </div>
+
+                <div class="project-links">
+                    <a href="https://github.com/Evaristesgun/Textor_Minor">Repository →</a>
+                    <a href="https://github.com/Evaristesgun/Textor_Minor#roadmap">Roadmap</a>
+                </div>
+            </div>
+
+            <div class="card project-card">
+                <div class="project-title">
+                    <a href="https://github.com/Evaristesgun/Variatio">Variatio</a>
+                    <span class="project-gloss">which variants of a hard problem are worth exploring?</span>
+                </div>
+
+                <p class="project-description">
+                    When a problem has few known examples, changing one
+                    condition can make new constructions easier to find.
+                    Variatio compares direct search with search through
+                    variants at the same budget, scoring both on the original
+                    problem, and then asks whether a model can learn which
+                    variants to try on an unseen problem. The main case study
+                    is <a href="https://www.erdosproblems.com/773">Erdős Problem 773</a>
+                    on Sidon sets of squares.
+                </p>
+
+                <p class="project-status">
+                    <strong>Status:</strong> development variant pools for four
+                    targets (Sidon sets in an interval, among squares, among
+                    cubes, and B<sub>3</sub> sets); Lean 4 type-checks 132
+                    variant statements, and the Python and Lean implementations
+                    agree on 318 finite checks.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Lean 4</span>
+                    <span class="tag">Extremal combinatorics</span>
+                    <span class="tag">Erdős problems</span>
+                </div>
+
+                <div class="project-links">
+                    <a href="https://github.com/Evaristesgun/Variatio">Repository →</a>
+                    <a href="https://github.com/Evaristesgun/Variatio/blob/main/REVIEW.md">Review guide</a>
+                </div>
+            </div>
+
+            <div class="card project-card">
+                <div class="project-title">
+                    <a href="https://github.com/Evaristesgun/Weekly-Exercise-AI">Weekly Mathematics and AI</a>
+                    <span class="project-gloss">Weekly-Exercise-AI</span>
+                </div>
+
+                <p class="project-description">
+                    A weekly study archive for number theory, probability,
+                    statistics and machine learning: worksheets with
+                    mathematical derivations paired with NumPy experiments.
+                    Topics so far include regularized logistic regression,
+                    Gaussian discriminant analysis versus Softmax, probability
+                    calibration, next-token prediction, hidden-unit symmetry
+                    and Sidon-square search.
+                </p>
+
+                <p class="project-status">
+                    <strong>Status:</strong> a new edition every week since
+                    November 2026, with PDFs, notebooks and correction sheets.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">NumPy</span>
+                    <span class="tag">Jupyter</span>
+                    <span class="tag">Probability &amp; Statistics</span>
+                    <span class="tag">Number theory</span>
+                </div>
+
+                <div class="project-links">
+                    <a href="https://github.com/Evaristesgun/Weekly-Exercise-AI">Repository →</a>
+                    <a href="https://github.com/Evaristesgun/Weekly-Exercise-AI#weekly-index">Weekly index</a>
+                </div>
+            </div>
+
+            <h3>Ongoing writing</h3>
+
+            <ul>
+                <li>
+                    Construction of a GitHub-based mathematical publishing pipeline.
+                </li>
+
+                <li>
+                    Long-form mathematical exposition writing in algebra,
+                    analysis, and analytic number theory.
+                </li>
+
+                <li>
+                    Independent reconstruction of mathematical theories
+                    through theorem-definition chains.
+                </li>
+            </ul>
         </section>
 
         <section id="notes">
@@ -246,26 +471,6 @@
             </div>
         </section>
 
-        <section id="projects">
-            <h2>Projects</h2>
-
-            <ul>
-                <li>
-                    Construction of a GitHub-based mathematical publishing pipeline.
-                </li>
-
-                <li>
-                    Long-form mathematical exposition writing in algebra,
-                    analysis, and analytic number theory.
-                </li>
-
-                <li>
-                    Independent reconstruction of mathematical theories
-                    through theorem-definition chains.
-                </li>
-            </ul>
-        </section>
-
         <section id="reading">
             <h2>Current Reading</h2>
 
@@ -281,21 +486,30 @@
 
             <ul>
                 <li>
-                    <a href="https://github.com/Evaristesgun">
-                        GitHub Profile
-                    </a>
+                    <a href="https://github.com/Evaristesgun">GitHub Profile</a>
                 </li>
 
                 <li>
-                    <a href="https://github.com/Evaristesgun/Math.Notes.et.Problems">
-                        Math.Notes.et.Problems Repository
-                    </a>
+                    <a href="https://github.com/Evaristesgun/Math.Notes.et.Problems">Math.Notes.et.Problems Repository</a>
+                </li>
+
+                <li>
+                    <a href="https://github.com/Evaristesgun/Textor_Minor">Textor Minor Repository</a>
+                </li>
+
+                <li>
+                    <a href="https://github.com/Evaristesgun/Variatio">Variatio Repository</a>
+                </li>
+
+                <li>
+                    <a href="https://github.com/Evaristesgun/Weekly-Exercise-AI">Weekly-Exercise-AI Repository</a>
                 </li>
             </ul>
         </section>
 
         <footer>
-            Last updated automatically through GitHub Pages and GitHub Actions.
+            © 2026 William (Evariste). Last updated automatically through
+            GitHub Pages and GitHub Actions.
         </footer>
 
     </div>
