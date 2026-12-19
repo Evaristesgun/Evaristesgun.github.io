@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>William (Evariste) | Mathematics &amp; Machine Learning</title>
     <meta name="description" content="William (Evariste) — mathematics notes, expository writing, and machine learning projects: Textor Minor, Variatio, and Weekly Mathematics and AI." />
 
@@ -31,16 +32,39 @@
             font-display: swap;
         }
 
+        /* GitHub Primer colours: light by default, dark when the system asks */
         :root {
-            --bg: #f6f3ec;
-            --text: #1c1a17;
-            --muted: #6b6458;
-            --border: #ddd5c6;
-            --link: #1e3a6e;
-            --card: #fffdf8;
-            --accent: #8a2b1f;
-            --accent-text: #fbf6ee;
+            color-scheme: light dark;
+            --bg: #f6f8fa;
+            --text: #1f2328;
+            --muted: #59636e;
+            --border: #d1d9e0;
+            --border-muted: #d1d9e0b3;
+            --link: #0969da;
+            --card: #ffffff;
+            --card-hover: #f6f8fa;
+            --topic-bg: #ddf4ff;
+            --topic-text: #0969da;
+            --code-bg: #818b981f;
+            --shadow: 0 1px 0 rgba(31, 35, 40, 0.04);
             --title-font: "Cinzel", "Trajan Pro", "Times New Roman", serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0d1117;
+                --text: #f0f6fc;
+                --muted: #9198a1;
+                --border: #3d444d;
+                --border-muted: #3d444db3;
+                --link: #4493f8;
+                --card: #151b23;
+                --card-hover: #1c232c;
+                --topic-bg: #388bfd26;
+                --topic-text: #4493f8;
+                --code-bg: #656c7633;
+                --shadow: none;
+            }
         }
 
         * {
@@ -84,15 +108,8 @@
             letter-spacing: 0.14em;
             text-transform: uppercase;
             line-height: 1.15;
-            margin: 0 0 14px;
+            margin: 0 0 16px;
             padding-left: 0.14em; /* balance the trailing letter-spacing */
-        }
-
-        .header-rule {
-            width: 72px;
-            height: 2px;
-            background: var(--accent);
-            margin: 0 auto 18px;
         }
 
         .alias {
@@ -135,7 +152,6 @@
         }
 
         h2 {
-            position: relative;
             font-family: var(--title-font);
             font-weight: 600;
             font-size: 1.3rem;
@@ -143,17 +159,7 @@
             text-transform: uppercase;
             margin: 0 0 22px;
             padding-bottom: 10px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        h2::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: -1px;
-            width: 48px;
-            height: 2px;
-            background: var(--accent);
+            border-bottom: 1px solid var(--border-muted);
         }
 
         h3 {
@@ -174,13 +180,12 @@
             border-radius: 6px;
             padding: 22px 26px;
             margin-bottom: 18px;
-            box-shadow: 0 1px 2px rgba(60, 40, 20, 0.05);
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: var(--shadow);
+            transition: background-color 0.2s ease;
         }
 
         .card:hover {
-            border-color: #c9bda7;
-            box-shadow: 0 3px 10px rgba(60, 40, 20, 0.08);
+            background: var(--card-hover);
         }
 
         .project-title {
@@ -244,14 +249,15 @@
             margin-bottom: 14px;
         }
 
+        /* primary tag styled like a GitHub topic label */
         .tag-primary {
-            background: var(--accent);
-            color: var(--accent-text);
-            font-size: 0.74rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            padding: 3px 12px;
-            border-radius: 3px;
+            background: var(--topic-bg);
+            color: var(--topic-text);
+            font-size: 0.8rem;
+            font-weight: bold;
+            letter-spacing: 0.04em;
+            padding: 2px 12px;
+            border-radius: 2em;
         }
 
         .tag-secondary {
@@ -264,13 +270,13 @@
         .tag-secondary span + span::before {
             content: "·";
             margin: 0 8px;
-            color: #b3a994;
+            color: var(--border);
         }
 
         .project-links {
             font-size: 0.95rem;
             padding-top: 12px;
-            border-top: 1px solid #ece5d7;
+            border-top: 1px solid var(--border-muted);
         }
 
         .project-links a {
@@ -297,7 +303,7 @@
         }
 
         code {
-            background: #ece6da;
+            background: var(--code-bg);
             padding: 2px 6px;
             border-radius: 4px;
             font-size: 0.92rem;
@@ -333,8 +339,6 @@
         <header>
             <h1>William</h1>
 
-            <div class="header-rule"></div>
-
             <div class="alias">
                 also known as Evariste ·
                 <a href="https://github.com/Evaristesgun">@Evaristesgun</a> on GitHub
@@ -348,7 +352,6 @@
                 <a href="#projects">Projects</a>
                 <a href="#notes">Notes</a>
                 <a href="#additional-documents">Additional Documents</a>
-                <a href="#reading">Reading</a>
                 <a href="./mathematics/">Mathematics Library</a>
                 <a href="#links">Links</a>
             </nav>
@@ -582,16 +585,6 @@
                     A supplementary mathematical review document.
                 </div>
             </div>
-        </section>
-
-        <section id="reading">
-            <h2>Current Reading</h2>
-
-            <ul>
-                <li>Linear Algebra Done Right — Sheldon Axler</li>
-                <li>Linear Algebra and Geometry — Igor Shafarevich</li>
-                <li>Exercises in Algebra — A. I. Kostrikin</li>
-            </ul>
         </section>
 
         <section id="links">
