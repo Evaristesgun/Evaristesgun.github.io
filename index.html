@@ -7,19 +7,48 @@
     <meta name="description" content="William (Evariste) — mathematics notes, expository writing, and machine learning projects: Textor Minor, Variatio, and Weekly Mathematics and AI." />
 
     <style>
+        @font-face {
+            font-family: "Cinzel";
+            src: url("./fonts/cinzel-latin-400-normal.woff2") format("woff2");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Cinzel";
+            src: url("./fonts/cinzel-latin-600-normal.woff2") format("woff2");
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        @font-face {
+            font-family: "Cinzel";
+            src: url("./fonts/cinzel-latin-700-normal.woff2") format("woff2");
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
         :root {
-            --bg: #f5f5f5;
-            --text: #1a1a1a;
-            --muted: #666;
-            --border: #d0d0d0;
-            --link: #1f4ea3;
-            --card: #ffffff;
-            --tag-bg: #eef2f9;
-            --tag-text: #2c4a7a;
+            --bg: #f6f3ec;
+            --text: #1c1a17;
+            --muted: #6b6458;
+            --border: #ddd5c6;
+            --link: #1e3a6e;
+            --card: #fffdf8;
+            --accent: #8a2b1f;
+            --accent-text: #fbf6ee;
+            --title-font: "Cinzel", "Trajan Pro", "Times New Roman", serif;
         }
 
         * {
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -31,26 +60,46 @@
             line-height: 1.7;
         }
 
+        a {
+            color: var(--link);
+        }
+
         .container {
             max-width: 900px;
             margin: 0 auto;
-            padding: 48px 24px 80px;
+            padding: 64px 24px 80px;
         }
 
+        /* ---------- Header ---------- */
+
         header {
-            margin-bottom: 56px;
+            text-align: center;
+            margin-bottom: 64px;
         }
 
         h1 {
-            font-size: 2.8rem;
-            margin-bottom: 0.2rem;
-            font-weight: normal;
+            font-family: var(--title-font);
+            font-weight: 600;
+            font-size: 3.4rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            line-height: 1.15;
+            margin: 0 0 14px;
+            padding-left: 0.14em; /* balance the trailing letter-spacing */
+        }
+
+        .header-rule {
+            width: 72px;
+            height: 2px;
+            background: var(--accent);
+            margin: 0 auto 18px;
         }
 
         .alias {
             color: var(--muted);
+            font-style: italic;
             font-size: 1.05rem;
-            margin-bottom: 0.6rem;
+            margin-bottom: 4px;
         }
 
         .alias a {
@@ -63,9 +112,10 @@
         }
 
         nav {
-            margin-top: 24px;
+            margin-top: 28px;
             display: flex;
-            gap: 18px;
+            justify-content: center;
+            gap: 10px 22px;
             flex-wrap: wrap;
         }
 
@@ -78,35 +128,66 @@
             text-decoration: underline;
         }
 
+        /* ---------- Sections and headings ---------- */
+
         section {
-            margin-bottom: 52px;
+            margin-bottom: 56px;
         }
 
         h2 {
-            font-size: 1.5rem;
-            margin-bottom: 18px;
+            position: relative;
+            font-family: var(--title-font);
+            font-weight: 600;
+            font-size: 1.3rem;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin: 0 0 22px;
+            padding-bottom: 10px;
             border-bottom: 1px solid var(--border);
-            padding-bottom: 8px;
-            font-weight: normal;
+        }
+
+        h2::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -1px;
+            width: 48px;
+            height: 2px;
+            background: var(--accent);
         }
 
         h3 {
-            font-size: 1.1rem;
-            font-weight: normal;
+            font-family: var(--title-font);
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
             color: var(--muted);
-            margin: 28px 0 10px;
+            margin: 36px 0 8px;
         }
+
+        /* ---------- Cards ---------- */
 
         .card {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 20px 24px;
+            border-radius: 6px;
+            padding: 22px 26px;
             margin-bottom: 18px;
+            box-shadow: 0 1px 2px rgba(60, 40, 20, 0.05);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: #c9bda7;
+            box-shadow: 0 3px 10px rgba(60, 40, 20, 0.08);
         }
 
         .project-title {
-            font-size: 1.15rem;
+            font-family: var(--title-font);
+            font-weight: 600;
+            font-size: 1.12rem;
+            letter-spacing: 0.04em;
             margin-bottom: 6px;
         }
 
@@ -119,11 +200,16 @@
             text-decoration: underline;
         }
 
+        .project-card .project-title {
+            font-size: 1.35rem;
+            margin-bottom: 2px;
+        }
+
         .project-gloss {
             color: var(--muted);
             font-style: italic;
-            font-size: 0.95rem;
-            margin-left: 6px;
+            font-size: 0.98rem;
+            margin-bottom: 10px;
         }
 
         .project-description {
@@ -132,44 +218,65 @@
 
         .project-card .project-description {
             color: var(--text);
-            margin: 6px 0 10px;
+            margin: 0 0 12px;
         }
 
         .project-status {
             font-size: 0.95rem;
             color: var(--muted);
-            margin: 0 0 12px;
+            margin: 0 0 16px;
         }
 
         .project-status strong {
             color: var(--text);
             font-weight: normal;
+            font-variant: small-caps;
+            letter-spacing: 0.06em;
         }
+
+        /* Tags: one primary field, then secondary tools in quieter type */
 
         .tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 12px;
+            align-items: center;
+            gap: 8px 14px;
+            margin-bottom: 14px;
         }
 
-        .tag {
-            background: var(--tag-bg);
-            color: var(--tag-text);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            font-size: 0.78rem;
-            padding: 2px 10px;
-            border-radius: 999px;
+        .tag-primary {
+            background: var(--accent);
+            color: var(--accent-text);
+            font-size: 0.74rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            padding: 3px 12px;
+            border-radius: 3px;
+        }
+
+        .tag-secondary {
+            display: flex;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .tag-secondary span + span::before {
+            content: "·";
+            margin: 0 8px;
+            color: #b3a994;
         }
 
         .project-links {
             font-size: 0.95rem;
+            padding-top: 12px;
+            border-top: 1px solid #ece5d7;
         }
 
         .project-links a {
             color: var(--link);
             text-decoration: none;
-            margin-right: 16px;
+            margin-right: 18px;
         }
 
         .project-links a:hover {
@@ -180,20 +287,17 @@
             padding-left: 22px;
         }
 
-        a {
-            color: var(--link);
-        }
-
         footer {
             margin-top: 72px;
             color: var(--muted);
             font-size: 0.95rem;
+            text-align: center;
             border-top: 1px solid var(--border);
             padding-top: 24px;
         }
 
         code {
-            background: #ececec;
+            background: #ece6da;
             padding: 2px 6px;
             border-radius: 4px;
             font-size: 0.92rem;
@@ -201,16 +305,23 @@
 
         @media (max-width: 700px) {
             h1 {
-                font-size: 2.1rem;
+                font-size: 2.4rem;
+            }
+
+            h2 {
+                font-size: 1.15rem;
+            }
+
+            .project-card .project-title {
+                font-size: 1.2rem;
             }
 
             .container {
-                padding: 32px 18px 60px;
+                padding: 40px 18px 60px;
             }
 
-            .project-gloss {
-                display: block;
-                margin-left: 0;
+            .card {
+                padding: 18px 18px;
             }
         }
     </style>
@@ -221,6 +332,8 @@
 
         <header>
             <h1>William</h1>
+
+            <div class="header-rule"></div>
 
             <div class="alias">
                 also known as Evariste ·
@@ -272,8 +385,8 @@
             <div class="card project-card">
                 <div class="project-title">
                     <a href="https://github.com/Evaristesgun/Textor_Minor">Textor Minor</a>
-                    <span class="project-gloss">Latin for “the little weaver”</span>
                 </div>
+                <div class="project-gloss">Latin for “the little weaver”</div>
 
                 <p class="project-description">
                     A small decoder-only GPT written from scratch. The aim is to
@@ -293,10 +406,10 @@
                 </p>
 
                 <div class="tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">NumPy</span>
-                    <span class="tag">PyTorch</span>
-                    <span class="tag">Transformers</span>
+                    <span class="tag-primary">Language Models</span>
+                    <span class="tag-secondary">
+                        <span>Transformers</span><span>PyTorch</span><span>NumPy</span><span>Python</span>
+                    </span>
                 </div>
 
                 <div class="project-links">
@@ -308,8 +421,8 @@
             <div class="card project-card">
                 <div class="project-title">
                     <a href="https://github.com/Evaristesgun/Variatio">Variatio</a>
-                    <span class="project-gloss">which variants of a hard problem are worth exploring?</span>
                 </div>
+                <div class="project-gloss">Which variants of a hard problem are worth exploring?</div>
 
                 <p class="project-description">
                     When a problem has few known examples, changing one
@@ -331,10 +444,10 @@
                 </p>
 
                 <div class="tags">
-                    <span class="tag">Python</span>
-                    <span class="tag">Lean 4</span>
-                    <span class="tag">Extremal combinatorics</span>
-                    <span class="tag">Erdős problems</span>
+                    <span class="tag-primary">AI for Mathematics</span>
+                    <span class="tag-secondary">
+                        <span>Lean 4</span><span>Python</span><span>Extremal combinatorics</span><span>Erdős problems</span>
+                    </span>
                 </div>
 
                 <div class="project-links">
@@ -346,8 +459,8 @@
             <div class="card project-card">
                 <div class="project-title">
                     <a href="https://github.com/Evaristesgun/Weekly-Exercise-AI">Weekly Mathematics and AI</a>
-                    <span class="project-gloss">Weekly-Exercise-AI</span>
                 </div>
+                <div class="project-gloss">Weekly-Exercise-AI</div>
 
                 <p class="project-description">
                     A weekly study archive for number theory, probability,
@@ -365,10 +478,10 @@
                 </p>
 
                 <div class="tags">
-                    <span class="tag">NumPy</span>
-                    <span class="tag">Jupyter</span>
-                    <span class="tag">Probability &amp; Statistics</span>
-                    <span class="tag">Number theory</span>
+                    <span class="tag-primary">Study Archive</span>
+                    <span class="tag-secondary">
+                        <span>Probability &amp; statistics</span><span>Number theory</span><span>NumPy</span><span>Jupyter</span>
+                    </span>
                 </div>
 
                 <div class="project-links">
@@ -508,7 +621,7 @@
         </section>
 
         <footer>
-            © 2026 William (Evariste). Last updated automatically through
+            © MMXXVI William (Evariste). Last updated automatically through
             GitHub Pages and GitHub Actions.
         </footer>
 
